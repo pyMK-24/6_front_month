@@ -1,0 +1,34 @@
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
+import axios from "axios"
+
+export const fetchPosts = createAsyncThunk("posts/fetchPosts", async () => {
+    const response = await axios.get("https://jsonplaceholder.typicode.com/posts")
+    console.log(response.data)
+    return response.data
+})
+
+const postsSlice = createSlice({
+    name: "posts",
+    initialState: {
+        posts: [],
+        status: "idle",
+        error: null
+    },
+    reducers: {},
+    extraReducers: builder => {
+        builder
+            .addCase(fetchPosts.pending, (state) => {
+                state.status = "loading"
+            })
+            .addCase(fetchPosts.fulfilled, (state, action) => {
+                state.status = "fulfilled"
+                state.posts = action.payload
+            })
+            .addCase(fetchPosts.rejected, (state, action) => {
+                state.status = "error"
+                state.error = action.error.message
+            })
+    }
+})
+
+export default postsSlice.reducer
