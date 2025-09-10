@@ -41,5 +41,5 @@ const commentsSlice = createSlice({
     },
 });
 
-// Export reducer
+
 export default commentsSlice.reducer;
